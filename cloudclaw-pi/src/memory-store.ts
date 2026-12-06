@@ -36,17 +36,32 @@ export async function getFact(key: string): Promise<Fact | undefined> {
   return facts.find((fact) => fact.key === key);
 }
 
-export async function setFact(key: string, value: string): Promise<void> {
+export async function setFact(
+  key: string,
+  value: string,
+): Promise<"created" | "updated" | "unchanged"> {
+  const normalizedValue = value.trim();
+
+  if (!normalizedValue) {
+    throw new Error("Fact value cannot be empty");
+  }
+
   const facts = await loadFacts();
+  const index = facts.findIndex((fact) => fact.key === key);
+
+  // 相同 key、相同值：不写文件，不修改更新时间。
+  if (index !== -1 && facts[index].value === normalizedValue) {
+    return "unchanged";
+  }
 
   const updated: Fact = {
     key,
-    value,
+    value: normalizedValue,
     source: "user",
     updatedAt: new Date().toISOString(),
   };
 
-  const index = facts.findIndex((fact) => fact.key === key);
+  const status = index === -1 ? "created" : "updated";
 
   if (index === -1) {
     facts.push(updated);
@@ -57,4 +72,27 @@ export async function setFact(key: string, value: string): Promise<void> {
   await mkdir(directory, { recursive: true });
   await writeFile(temporaryFile, JSON.stringify(facts, null, 2), "utf8");
   await rename(temporaryFile, file);
+
+  return status;
+}
+
+export async function deleteFact(key: string): Promise<boolean> {
+  const facts = await loadFacts();
+  const remaining = facts.filter((fact) => fact.key !== key);
+
+  if (remaining.length === facts.length) {
+    return false;
+  }
+
+  await mkdir(directory, { recursive: true });
+
+  await writeFile(
+    temporaryFile,
+    JSON.stringify(remaining, null, 2),
+    "utf8",
+  );
+
+  await rename(temporaryFile, file);
+
+  return true;
 }

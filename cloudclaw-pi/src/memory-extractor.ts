@@ -56,6 +56,27 @@ Format:
 {"facts":[{"key":"office.printer","value":"Bambu H2D","evidence":"..."}]}
 
 If no suitable facts exist, return {"facts":[]}.
+
+    Current-state memory rules:
+    - This extractor updates CURRENT facts only.
+    - Extract a fact only when the user explicitly states it is currently true.
+    - Explicit completed replacements establish the new current value.
+    - For a replacement, extract only the new value, not the previous value.
+    - Do not extract facts stated only about the past.
+    - Do not extract plans, wishes, possibilities, questions, or comparisons.
+    - If the current value is unclear, return no fact for that key.
+    - Do not infer a current value from a past value.
+    - Evidence must be an exact, unchanged substring of the input.
+
+    Examples:
+    Input: 我的办公室打印机已经换成 Bambu H2D。
+    Output: {"facts":[{"key":"office.printer","value":"Bambu H2D","evidence":"我的办公室打印机已经换成 Bambu H2D。"}]}
+
+    Input: 我以前的办公室打印机是 Bambu P1S。
+    Output: {"facts":[]}
+
+    Input: 我考虑买一台 Bambu P1S，还没有决定。
+    Output: {"facts":[]}
 `,
     },
     streamFn: models.streamSimple.bind(models),
