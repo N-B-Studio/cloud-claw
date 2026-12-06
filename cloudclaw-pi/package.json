@@ -12,7 +12,8 @@
   "type": "module",
   "dependencies": {
     "@earendil-works/pi-agent-core": "1.8.0",
-    "@earendil-works/pi-ai": "1.8.0"
+    "@earendil-works/pi-ai": "1.8.0",
+    "js-tiktoken": "1.0.21"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

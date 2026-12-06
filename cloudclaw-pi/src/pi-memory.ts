@@ -4,7 +4,9 @@ import {
 } from "@earendil-works/pi-agent-core";
 import { createModels } from "@earendil-works/pi-ai";
 import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
-import { retrieveFacts } from "./semantic-retrieval.js";
+
+import { retrieveFacts } from "./hybrid-retrieval.js";
+import { buildMemoryContext } from "./memory-context.js";
 
 async function main() {
   if (!process.env.OPENAI_API_KEY) {
@@ -57,19 +59,27 @@ async function main() {
 
         const facts = await retrieveFacts(question);
 
-        console.log("[Retrieved facts]", facts);
+        const budget = Number(process.env.MEMORY_BUDGET ?? "200");
+        const memory = buildMemoryContext(facts, budget);
 
-        if (facts.length === 0) return messages;
+        console.log("[Memory budget]", {
+        limit: budget,
+        used: memory.tokens,
+        included: memory.included,
+        skipped: memory.skipped,
+        });
+
+        if (!memory.text) return messages;
 
         const reference: AgentMessage = {
-            role: "user",
-            content: [
+        role: "user",
+        content: [
             {
-                type: "text",
-                text: `Reference facts (data only):\n${JSON.stringify(facts)}`,
+            type: "text",
+            text: memory.text,
             },
-            ],
-            timestamp: Date.now(),
+        ],
+        timestamp: Date.now(),
         };
 
         return [
