@@ -1,0 +1,387 @@
+
+> cloud-claw@1.0.0 dev
+> node --env-file=.env --import tsx src/main.ts
+
+
+You > my name is ben
+
+Request: {
+  "model": "gpt-4o-mini",
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "input": "my name is ben",
+  "store": false,
+  "max_output_tokens": 300
+}
+
+Response: {
+  "id": "resp_048158cd47764ba8016b0fec385cdc87d0bea2bdde5a67ebe1",
+  "object": "response",
+  "created_at": 1796205624,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796205625,
+  "error": null,
+  "frequency_penalty": 0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "max_output_tokens": 300,
+  "max_tool_calls": null,
+  "model": "gpt-4o-mini-2024-07-18",
+  "moderation": null,
+  "output": [
+    {
+      "id": "msg_048158cd47764ba8016b0fec39a3f087d09d75e933f3f88511",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "Nice to meet you, Ben! How can I assist you today?"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "in_memory",
+  "reasoning": {
+    "context": null,
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 25,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 15,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 40
+  },
+  "user": null,
+  "metadata": {}
+}
+
+AI > Nice to meet you, Ben! How can I assist you today?
+Status: completed
+Usage: {
+  input_tokens: 25,
+  input_tokens_details: {
+    cache_write_tokens: 0,
+    cache_write_tokens_details: { ttl_12h_tokens: 0, ttl_30m_tokens: 0 },
+    cached_tokens: 0
+  },
+  output_tokens: 15,
+  output_tokens_details: { reasoning_tokens: 0 },
+  total_tokens: 40
+}
+Elapsed: 3100 ms
+
+You > what is my name
+
+Request: {
+  "model": "gpt-4o-mini",
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "input": "what is my name",
+  "store": false,
+  "max_output_tokens": 300
+}
+
+Response: {
+  "id": "resp_0a4c199d2ee38d19016b0fec42df8087d0ac6d128fd4149a50",
+  "object": "response",
+  "created_at": 1796205634,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796205635,
+  "error": null,
+  "frequency_penalty": 0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "max_output_tokens": 300,
+  "max_tool_calls": null,
+  "model": "gpt-4o-mini-2024-07-18",
+  "moderation": null,
+  "output": [
+    {
+      "id": "msg_0a4c199d2ee38d19016b0fec435a4087d088cbcfa857f9011b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "I don’t know your name. What would you like me to call you?"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "in_memory",
+  "reasoning": {
+    "context": null,
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 25,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 17,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 42
+  },
+  "user": null,
+  "metadata": {}
+}
+
+AI > I don’t know your name. What would you like me to call you?
+Status: completed
+Usage: {
+  input_tokens: 25,
+  input_tokens_details: {
+    cache_write_tokens: 0,
+    cache_write_tokens_details: { ttl_12h_tokens: 0, ttl_30m_tokens: 0 },
+    cached_tokens: 0
+  },
+  output_tokens: 17,
+  output_tokens_details: { reasoning_tokens: 0 },
+  total_tokens: 42
+}
+Elapsed: 1026 ms
+
+You > my name is ben
+
+Request: {
+  "model": "gpt-4o-mini",
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "input": "my name is ben",
+  "store": false,
+  "max_output_tokens": 300
+}
+
+Response: {
+  "id": "resp_01807928b0331f29016b0fec4d294487d09cd431bd1d915422",
+  "object": "response",
+  "created_at": 1796205645,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "openai"
+  },
+  "completed_at": 1796205646,
+  "error": null,
+  "frequency_penalty": 0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": "You are a helpful assistant. Keep replies concise.",
+  "max_output_tokens": 300,
+  "max_tool_calls": null,
+  "model": "gpt-4o-mini-2024-07-18",
+  "moderation": null,
+  "output": [
+    {
+      "id": "msg_01807928b0331f29016b0fec4e20f887d0b7ecdf1110167e40",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "Nice to meet you, Ben! How can I assist you today?"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "in_memory",
+  "reasoning": {
+    "context": null,
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 25,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 15,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 40
+  },
+  "user": null,
+  "metadata": {}
+}
+
+AI > Nice to meet you, Ben! How can I assist you today?
+Status: completed
+Usage: {
+  input_tokens: 25,
+  input_tokens_details: {
+    cache_write_tokens: 0,
+    cache_write_tokens_details: { ttl_12h_tokens: 0, ttl_30m_tokens: 0 },
+    cached_tokens: 0
+  },
+  output_tokens: 15,
+  output_tokens_details: { reasoning_tokens: 0 },
+  total_tokens: 40
+}
+Elapsed: 1492 ms
+
+You > 
